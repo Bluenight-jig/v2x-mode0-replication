@@ -47,6 +47,28 @@ settings, used to choose the final ones); 85 superseded (defect 2); and 1 exclud
 
 Not included: Stage 4b's per-interval arrays (about 190 MB), which `stage4b_eval.py` regenerates from the included checkpoints.
 
+### SB-SPS result files
+
+The SB-SPS baseline needs no training (`sbsps_eval.py`). Each evaluation writes a summary of 100 episodes,
+`results/_SBSPS_<settings>_N<N>_seed<k>.json`, and a console log, `logs/SBSPS_<tag>_N<N>_seed<k>.log`. The settings are in the
+file name: `rsrp<T>` is the starting RSRP threshold of −T dBm; `w<W>` is a warm-up of W intervals (no `w` means warm-up 0);
+`c<C>` means the reselection counter was fixed at C instead of drawn from 5–15. Each JSON also records its own settings.
+
+| Result files (`results/_SBSPS_…`) | Log tag (`logs/SBSPS_…`) | Seeds | Used for |
+|---|---|---|---|
+| `rsrp80w40_N{4,10}` | `w40` | 1–5 | The SB-SPS results of the paper (threshold −80 dBm, warm-up 40) |
+| `rsrp80_N{4,10}` | `rsrp80` | 1–5 | Warm-up 0. Seed 1 is the warm-up sweep; seeds 1–2 are the −80 dBm point of the threshold sweep |
+| `rsrp80w20_N{4,10}` | `w20` | 1–5 | Warm-up 20. Seed 1 is part of the warm-up sweep |
+| `rsrp80w60_N{4,10}` | `w60` | 1 | Warm-up 60, part of the warm-up sweep |
+| `rsrp75_N{4,10}`, `rsrp85_N{4,10}` | `th75`, `th85` | 1–2 | Threshold sweep (−75 and −85 dBm, warm-up 0) |
+| `rsrp85w20_N{4,10}` | `th85w20` | 1 | Check at warm-up 20, compared with `rsrp80w20` seed 1 |
+| `rsrp80w40c1_N{4,10}` | `c1` | 1–3 | Reselection counter fixed at 1, warm-up 40 |
+| `rsrp80w40c5_N{4,10}` | `c5` | 1 | **Invalid. Do not use.** Reselection counter fixed at 5: every counter starts at zero, so a fixed counter makes all vehicles reselect on the same interval. Not used in the paper |
+
+The `rsrp80` runs (warm-up 0) were made with an earlier version of `sbsps_eval.py` that had no `--warmup` option, so their
+JSON files have no `warmup` field. The policy logic is the same, and the released script with its default settings
+reproduces them.
+
 ## Reproducing the paper's numbers and figures
 
 ```bash

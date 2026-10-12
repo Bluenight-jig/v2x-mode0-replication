@@ -13,7 +13,7 @@ KEEPS every vehicle's delivery probability, subchannel and position at every int
 `report` aggregates across seeds: AoI (figure 7-D), the per-vehicle counterpart of WIRC (F16), Mode 0b's
 passive-versus-active split (P49-P51), and the spatial reuse ratio (Stage 4a v2).
 
-Delivery. info["pdr"] is the PHY's delivery PROBABILITY (piecewise-linear in SINR between 0 and 20 dB). Fleet
+Delivery. info["pdr"] is the PHY's delivery PROBABILITY (a logistic function of SINR: 50% at 1.5 dB, 0.95 at about 3.1 dB). Fleet
 metrics use it directly, exactly as the runner does. Age of information needs delivery EVENTS, so each message
 is delivered with that probability: Bernoulli draws, K per episode (default 20), fixed seed -- exact wherever
 the probability is 0 or 1. AoI is counted in generation intervals (x 100 ms): 1 = refreshed in this interval.

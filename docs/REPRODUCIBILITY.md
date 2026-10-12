@@ -1,5 +1,9 @@
 # Reproducibility Documentation
 
+> **Releases 1.x only.** This document records the verification done for releases 1.x (the original submission),
+> including its tested-environment table. Those results are superseded. For release 2.x, see `README.md`
+> (environment table, run register) and `REPRODUCE.md`.
+
 This document records the reproducibility verification performed before
 package release.
 

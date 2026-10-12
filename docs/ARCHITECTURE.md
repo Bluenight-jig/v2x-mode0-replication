@@ -73,7 +73,7 @@ M1 throughput gains that come at the cost of M0 reliability.
 - Path loss: `PL = 32.4 + 20 * log10(f_c [GHz]) + 20 * log10(d [m])`
 - Log-normal shadowing with 3 dB standard deviation
 - Rayleigh fast fading per TTI
-- Sigmoid BLER-SINR mapping calibrated from TR 38.901
+- Logistic approximation to a BLER-SINR curve (QPSK, code rate 1/2: 50% delivery at 1.5 dB, 0.95 at about 3.1 dB); the parameters are a modeling assumption, not fitted to link-level simulation
 
 The bridge is computationally independent of NS-3. ZMQ REQ/REP TCP on port
 5556 with JSON payloads. Each TTI sends (positions, subchannels, powers)

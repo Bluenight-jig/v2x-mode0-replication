@@ -2,10 +2,10 @@
  * v2x_bridge.cc — Standalone V2X Communication Simulator
  *
  * Channel model: 3GPP TR 37.885 V2V highway
- *   Path loss  : Table A.1-2 LOS (fc=5.9 GHz default)
+ *   Path loss  : TR 37.885 Table 6.2.1-1, highway LOS (fc=5.9 GHz default)
  *   Shadowing  : Log-normal, sigma=3 dB
  *   Fast fading: Rayleigh, power ~ Exp(1)
- *   PDR mapping: Sigmoid BLER curve per MCS (3GPP TR 38.901 calibrated)
+ *   PDR mapping: Logistic approximation to a BLER curve per MCS (assumed parameters, not fitted to link-level simulation)
  *   V2V pairing: NEAREST-NEIGHBOUR (not circular) — critical for correct SINR
  *
  * Interface: ZMQ REP socket, JSON over TCP port 5556
@@ -34,7 +34,7 @@ static std::mt19937& rng() {
     return gen;
 }
 
-// ── 3GPP TR 37.885 Table A.1-2: V2V Highway LOS Path Loss ─────────────
+// ── 3GPP TR 37.885 Table 6.2.1-1: V2V Highway LOS Path Loss ──────────
 // PL = 32.4 + 20*log10(fc_ghz) + 20*log10(d_m)  [dB]
 // d_m    : TX-RX distance [m], clamped to 1.0 m minimum
 // fc_ghz : carrier frequency [GHz]
@@ -64,10 +64,9 @@ double fast_fading() {
 }
 
 // ── SINR for all N vehicles in one TTI ───────────────────────────────
-// noise_dbm: thermal noise floor
-//   -114 dBm : 10 MHz BW, T=290K, NF=9 dB (default)
-//   -117 dBm : 5 MHz BW
-//   -111 dBm : 20 MHz BW
+// noise_dbm: noise floor, a fixed modeling constant
+//   -114 dBm : thermal noise (-174 dBm/Hz) over 1 MHz, no receiver noise figure (default; used in all reported runs)
+//   other values are not used in any reported run
 std::vector<double> compute_sinr(
     const std::vector<std::pair<double,double>>& pos,
     const std::vector<int>&    ch,
@@ -122,8 +121,9 @@ std::vector<double> compute_sinr(
     return sinr;
 }
 
-// ── 3GPP NR-V2X BLER-based SINR→PDR ──────────────────────────────────
-// Sigmoid BLER curve per MCS, calibrated from TR 38.901 / TS 38.214:
+// ── SINR→PDR: logistic approximation to a BLER curve ─────────────────
+// One logistic curve per MCS. The parameters are a modeling assumption: they are not fitted to link-level
+// simulation and are not taken from TR 38.901 or TS 38.214. Index 1 is the one the paper uses (Section 6.4).
 //   Index 0: QPSK  CR=1/8  thr=-3.0 dB  steep=1.5  (most robust)
 //   Index 1: QPSK  CR=1/2  thr= 1.5 dB  steep=1.8  (safety msgs, default)
 //   Index 2: 16QAM CR=1/2  thr= 8.5 dB  steep=2.0  (balanced)
