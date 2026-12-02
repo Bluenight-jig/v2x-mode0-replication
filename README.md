@@ -1,4 +1,4 @@
-# Mode 0 V2X — Reproducibility Package (v2.1.0)
+# Mode 0 V2X — Reproducibility Package (v2.1.1)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20338167.svg)](https://doi.org/10.5281/zenodo.20338167)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -9,9 +9,11 @@ Code, simulation environment, results and figures for:
 > Dewei Jiang
 > Preprint, 2026. Manuscript under review.
 
-**v2.1.0 accompanies the second revision of the manuscript.** It adds the round-2 evaluations of Sections 7.9 and
+**v2.1.1 accompanies the second revision of the manuscript.** It adds the round-2 evaluations of Sections 7.9 and
 7.10 (run-time assignment by the RCU, and traffic realizations not seen in training), which train nothing; every result
-of Sections 7.2–7.8 is unchanged from v2.0.1 (see *What v2.1.0 adds*). v2.0.0 and v2.0.1 accompanied the first revision.
+of Sections 7.2–7.8 is unchanged from v2.0.1 (see *What v2.1.0 adds*). v2.1.1 differs from v2.1.0 in one file only:
+`results/r2/CONTROL_console.txt` now holds the console record of the two control runs (in v2.1.0 it was, by mistake,
+a transcript of the steps that prepared the release). v2.0.0 and v2.0.1 accompanied the first revision.
 Releases v1.0, v1.0.1 and v1.1 accompanied the original submission; they remain tagged for traceability, but **their
 results are superseded** (see *Corrections*).
 

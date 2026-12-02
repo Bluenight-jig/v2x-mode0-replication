@@ -1,14 +1,14 @@
 {
-  "title": "Mode 0 V2X — Reproducibility Package (v2.1.0)",
+  "title": "Mode 0 V2X — Reproducibility Package (v2.1.1)",
   "upload_type": "software",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "license": "MIT",
   "creators": [
     {
       "name": "Jiang, Dewei"
     }
   ],
-  "description": "Code, simulation environment, results and figures for the manuscript \"Mode 0: Architecture, Risk Taxonomy, and Standardization Pathway for RCU-Assisted V2X Safety Communication\" (manuscript under review). Release 2.1.0 accompanies the second revision: it adds the round-2 evaluations, which train nothing -- run-time subchannel assignment by the roadside computing unit (RCU), with stale positions, lost advisories, non-compliant vehicles and an RCU outage, and the archived policies on 100 traffic realizations of each of two kinds not seen in training -- with their per-interval results, logs, evaluation register and run record. Every result of the first revision is unchanged from 2.0.1. Release 2.0 regenerated every learning-based result after correcting two implementation defects found during the first revision (see the README); releases 1.x are superseded.",
+  "description": "Code, simulation environment, results and figures for the manuscript \"Mode 0: Architecture, Risk Taxonomy, and Standardization Pathway for RCU-Assisted V2X Safety Communication\" (manuscript under review). Release 2.1.1 accompanies the second revision: it adds the round-2 evaluations, which train nothing -- run-time subchannel assignment by the roadside computing unit (RCU), with stale positions, lost advisories, non-compliant vehicles and an RCU outage, and the archived policies on 100 traffic realizations of each of two kinds not seen in training -- with their per-interval results, logs, evaluation register and run record. Every result of the first revision is unchanged from 2.0.1. Release 2.1.1 differs from 2.1.0 in one file only: results/r2/CONTROL_console.txt now holds the console record of the two control runs (in 2.1.0 it was, by mistake, a transcript of the steps that prepared the release). Release 2.0 regenerated every learning-based result after correcting two implementation defects found during the first revision (see the README); releases 1.x are superseded.",
   "keywords": [
     "V2X",
     "vehicle-to-everything",

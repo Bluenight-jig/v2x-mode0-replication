@@ -1,3 +1,8 @@
+Release v2.1.1 corrects one file of v2.1.0. `results/r2/CONTROL_console.txt`, which `r2/EVAL_REGISTER.csv` and
+`r2/RUNBOOK.md` give as the log of the two control runs, now holds their console record; in v2.1.0 it was, by
+mistake, a transcript of the steps that prepared the release. The README, `CITATION.cff` and `.zenodo.json` are
+updated to 2.1.1. Nothing else changed: no code, result, figure or table, and no other log.
+
 Release v2.1.0 accompanies the second revision of the manuscript. It adds the round-2 evaluations of Sections 7.9 and
 7.10, which train nothing; the code that produced the results of Sections 7.2–7.8, and every one of those results, is
 unchanged from v2.0.1.
