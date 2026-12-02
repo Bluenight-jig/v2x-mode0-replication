@@ -9,7 +9,8 @@ Outputs: figures/fig7A_separation.{pdf,png}   shared actors' separation against 
          figures/fig7C_partition.{pdf,png}    the safety-priority partition at three operating points (F9, F22)
          figures/fig7D_aoi.{pdf,png}          information age, Mode 0c against SB-SPS (F26)
          tables/T1_critic.tex, tables/T_mode0b.tex, tables/T_requirement.tex     (booktabs)
-         figures/captions.md                  draft captions in the C&L terminology
+         figures/captions.md                  the captions of Figs. 4-7, as in the manuscript
+Round 2 (Sections 7.9 and 7.10, Fig. 8, Tables VII and VIII): python3 r2/make_r2_figures.py
 Style rules (coverage review §8d): 95% intervals on every n >= 3 point; n = 2 as the two seeds; clipped intervals
 marked *; the 0.95 requirement line on safety panels only; WIRC labelled "WIRC (m0_pdr_p05_intra)"; never WIRC
 across densities (7-A plots within-class collision); bimodal cells shown split; "generation interval", never "TTI".
@@ -218,7 +219,7 @@ def tables():
             c = row(cell, "coordination time")
             body.append(f"\\quad {crit} & {ci_tex(row(cell, 'M0 PDR'))} & {ci_tex(row(cell, 'M1 PDR'))} & {ct_tex(c, 'm0')} & {ct_tex(c, 'm1')} \\\\")
     table("T1_critic", "Critic & M0 PDR [95\\% CI] & M1 PDR [95\\% CI] & \\multicolumn{2}{c}{Coordination time (episodes)} \\\\ \\cmidrule(lr){4-5} & & & M0 & M1",
-          body, "Critic-input ablation (three seeds per cell) and the reward-weight test ($\\delta$). Coordination time: episodes until delivery is sustained at $\\geq 0.90$, median [range]. $^{*}$ interval clipped at 1.",
+          body, "Critic-input ablation and reward weight (three seeds per cell, so the Mode 0c team-value rows use three of their five seeds, matched to the other critics; coordination time: episodes until delivery is sustained at $\\geq 0.90$, median [range]; $^{*}$ clipped at 1).",
           "tab:critic", "lllll")
     from statistics import mean
     recs = [json.loads(p.read_text())["own_window"]["mode0b"] for p in sorted(pathlib.Path("results/stage4b").glob("_A_mode0b_N10_seed*_gaefix_g05_ent01.json"))]
@@ -245,25 +246,25 @@ def tables():
     req = [("$N = 4$", "Mode 0c", "Mode 0c, N=4"), ("", "SB-SPS", "SB-SPS, N=4"), ("$N = 10$", "Mode 0c", "Mode 0c, N=10"),
            ("", "Mode 0b", "Mode 0b, N=10"), ("", "Arm S", "Arm S, N=10"), ("", "SB-SPS", "SB-SPS, N=10"),
            ("", "Mode 0a (agent-specific)", "Mode 0a, N=10, agent-specific"), ("", "partition, pool 4", "N=10, partition (pool 4)"),
-           ("$N = 10$, $M = 7$", "shared pool", "M=7, shared pool"), ("", "partition, pool 5 (RCU-sized)", "M=7, partition (pool 5)")]
+           ("$N = 10$, $M = 7$", "shared pool", "M=7, shared pool"), ("", "partition, pool 5", "M=7, partition (pool 5)")]
     body = []
     for op, name, cell in req:
         a, b_ = row(cell, "M0 PDR"), row(cell, "WIRC")
         v = lambda r: (r or {}).get("requirement_095", "--").replace("MEETS", "meets").replace("SHORT", "short").replace("STRADDLES", "straddles")
         body.append(f"{op} & {name} & {ci_tex(a)} & {v(a)} & {ci_tex(b_)} & {v(b_)} \\\\")
     table("T_requirement", "Operating point & Scheme & Mean M0 PDR [95\\% CI] & Verdict & WIRC [95\\% CI] & Verdict", body,
-          "Safety delivery against the derived requirement (PDR $\\geq 0.95$), judged on the 95\\% interval: \\textit{meets} (interval wholly above), \\textit{short} (wholly below), \\textit{straddles}. Each operating point is judged separately; WIRC is not compared across densities.",
+          "Safety delivery against the 0.95 reliability target (PDR $\\geq 0.95$), judged on the 95\\% interval. \\textit{Meets}: interval wholly at or above 0.95; \\textit{short}: wholly below; \\textit{straddles}: 0.95 inside the interval. $^{*}$ clipped at 1. Each operating point is judged separately; WIRC is not compared across densities.",
           "tab:requirement", "llllll")
 
 CAPTIONS = """# Figure captions (as in the revised manuscript)
 
-**Fig. 3.** (`fig7B_ladder`) The capability ladder at (a) N = 4 and (b) N = 10, the critical safety load. Filled markers: mean safety delivery; hollow markers: WIRC (m0_pdr_p05_intra); bars: 95% confidence intervals over seeds (n = 5 for SB-SPS and Mode 0c, n = 3 otherwise; * clipped at 1). Mode 0a uses the agent-specific critic, its best. Arm P draws subchannels at random with learned power; Arm S learns subchannels with power fixed at 23 dBm. The dashed line is the 0.95 requirement. Inset: the means nearest the requirement, zoomed — Mode 0c's interval includes 0.95. The panels use different vertical scales and are not compared with each other.
+**Fig. 4.** (`fig7B_ladder`) The capability ladder at (a) N = 4 and (b) N = 10, the critical safety load. Filled markers: mean safety delivery; hollow markers: WIRC (m0_pdr_p05_intra); bars: 95% confidence intervals over seeds (n = 5 for SB-SPS and Mode 0c, n = 3 otherwise; * clipped at 1). Mode 0a uses the agent-specific critic, its best. Arm P draws subchannels at random with learned power; Arm S learns subchannels with power fixed at 23 dBm. The dashed line is the 0.95 reliability target. Inset: the means nearest the requirement, zoomed — Mode 0c's interval includes 0.95. The panels use different vertical scales and are not compared with each other.
 
-**Fig. 4.** (`fig7A_separation`) Shared actors' separation of safety vehicles against class-group size m0 (Mode 0a, agent-specific critic; three seeds per point). (a) Within-class collision rate of the safety vehicles, each seed shown; dashed ticks give each point's random-choice floor, 1 − (1 − 1/M)^(m0 − 1); diamonds show Mode 0c at N = 4 and 10. (b) Coordination time — episodes until safety delivery is sustained at ≥ 0.90 — median and range over the seeds that reached it; "+1 never" marks a further seed that did not reach it within the 5,000-episode budget. At N = 4 with M = 3, four vehicles share three subchannels, and the learner pairs one safety vehicle with an M1 vehicle in every interval rather than letting the two M1 vehicles share; safety delivery stays near 0.76 and never reaches the threshold, although the safety vehicles separate completely (Section 7.4). Two safety vehicles always separate; three usually separate, slowly; five or more do not within 5,000 episodes.
+**Fig. 5.** (`fig7A_separation`) Shared actors' separation of safety vehicles against class-group size m0 (Mode 0a, agent-specific critic; three seeds per point). (a) Within-class collision rate of the safety vehicles, each seed shown; dashed ticks give each point's random-choice floor, 1 − (1 − 1/M)^(m0 − 1); diamonds show Mode 0c at N = 4 and 10. (b) Coordination time — episodes until safety delivery is sustained at ≥ 0.90 — median and range over the seeds that reached it; "+1 never" marks a further seed that did not reach it within the 5,000-episode budget. At N = 4 with M = 3, safety delivery never reaches the threshold although the safety vehicles separate (Section 7.4). Two safety vehicles always separate; three usually separate, slowly; five do not within 5,000 episodes; seven and ten cannot all separate on five subchannels.
 
-**Fig. 5.** (`fig7C_partition`) The safety-priority partition at three operating points: (a) N = 4, (b) the critical load N = 10 with M = 5, (c) spare spectrum, N = 10 with M = 7. Top: safety delivery (filled: mean; hollow: WIRC (m0_pdr_p05_intra)) with the 0.95 requirement; bottom: M1 delivery. Circles: shared pool (Mode 0c); crosses: a partition reserving the indicated number of subchannels for safety traffic (pool 2 and pool 4 at the critical load; pool 5, sized to the safety demand by the RCU, at M = 7). Only with spare spectrum does a partition sized to the safety demand meet the requirement at both levels; at the critical load every partition loses to the shared pool.
+**Fig. 6.** (`fig7C_partition`) The safety-priority partition at three operating points: (a) N = 4, (b) the critical load N = 10 with M = 5, (c) spare spectrum, N = 10 with M = 7. Top: safety delivery (filled: mean; hollow: WIRC (m0_pdr_p05_intra)) with the 0.95 requirement; bottom: M1 delivery. Circles: shared pool (Mode 0c); crosses: a partition reserving the indicated number of subchannels for safety traffic (pool 2 and pool 4 at the critical load; pool 5, sized to the safety demand by the RCU, at M = 7). Only with spare spectrum does a partition sized to the safety demand meet the requirement at both levels; at the critical load every partition loses to the shared pool.
 
-**Fig. 6.** (`fig7D_aoi`) Information age of safety messages at (a) N = 4 and (b) N = 10, Mode 0c against SB-SPS (five seeds each; 95% intervals). Age is counted in generation intervals (right axis: ms), from delivery events drawn with each interval's delivery probability; 1 means refreshed in the current interval. The peak is each episode's longest staleness, averaged over episodes. Information age measures staleness, not latency.
+**Fig. 7.** (`fig7D_aoi`) Information age of safety messages at (a) N = 4 and (b) N = 10, Mode 0c against SB-SPS (five seeds each; 95% intervals). Age is counted in generation intervals (right axis: ms), from delivery events drawn with each interval's delivery probability; 1 means refreshed in the current interval. The peak is the longest staleness of any safety vehicle in an episode, averaged over episodes. Information age measures staleness, not latency.
 """
 
 def main():

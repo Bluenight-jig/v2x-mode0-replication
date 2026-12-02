@@ -1,4 +1,4 @@
-# Mode 0 V2X — Reproducibility Package (v2.0.1)
+# Mode 0 V2X — Reproducibility Package (v2.1.0)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20338167.svg)](https://doi.org/10.5281/zenodo.20338167)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -9,8 +9,28 @@ Code, simulation environment, results and figures for:
 > Dewei Jiang
 > Preprint, 2026. Manuscript under review.
 
-**v2.0.1 accompanies the revised manuscript** (v2.0.0 had the same code and results; v2.0.1 corrects the run register's labels, this README and one figure label). Releases v1.0, v1.0.1 and v1.1 accompanied the original
-submission; they remain tagged for traceability, but **their results are superseded** (see *Corrections*).
+**v2.1.0 accompanies the second revision of the manuscript.** It adds the round-2 evaluations of Sections 7.9 and
+7.10 (run-time assignment by the RCU, and traffic realizations not seen in training), which train nothing; every result
+of Sections 7.2–7.8 is unchanged from v2.0.1 (see *What v2.1.0 adds*). v2.0.0 and v2.0.1 accompanied the first revision.
+Releases v1.0, v1.0.1 and v1.1 accompanied the original submission; they remain tagged for traceability, but **their
+results are superseded** (see *Corrections*).
+
+## What v2.1.0 adds
+
+- **`r2/`** — the round-2 code: `envs_r2.py` (the archived environment with a per-episode SUMO seed, and a
+  random-arrival route file, `scenarios/highway/highway_poisson.rou.xml`), `rcu_assign.py` (the RCU's assignment rule,
+  with stale positions, lost advisories, non-compliant vehicles and an outage), `r2_eval.py` (evaluation and report),
+  `run_grid.sh` and `run_extra.sh` (the 120-job grid and the 15-job follow-up), `make_r2_figures.py` (Fig. 8, Tables VII
+  and VIII), `geometry.py` and `time_assign.py`. `r2/RUNBOOK.md` records how the runs were planned, made and read, and
+  `r2/EVAL_REGISTER.csv` lists all 137 evaluations.
+- **`results/r2/`** — for every evaluation, a summary (`_<label>.json`) and the per-interval arrays (`<label>.npz`:
+  every vehicle's delivery probability, subchannel and position in every interval of 100 episodes; 73.6 MB in all);
+  `REPORT.txt` (every configuration with its comparators, including the two control runs), `GEOMETRY.txt`,
+  `TIMING.txt`, and `CONTROL_console.txt` (the console output of the two control runs, which were run by hand).
+- **`logs/r2/`** — the log of every grid and follow-up job.
+- **Corrected comments.** The comments in `ns3_bridge/v2x_bridge.cc` and the `stage4b_eval.py` docstring that
+  misdescribed the delivery curve and the noise floor now match Section 6.4 (changed after v2.0.1; the computation is
+  unchanged). Captions in `figures/` and `tables/` match the manuscript's.
 
 ## Corrections since v1.x
 
@@ -43,9 +63,12 @@ settings, used to choose the final ones); 85 superseded (defect 2); and 1 exclud
 | `results/stage4b/` | Per-vehicle evaluation: information age, per-vehicle delivery, spatial reuse, Mode 0b by vehicle type |
 | `logs/` | Training logs (coordination times are computed from them) |
 | `checkpoints/` | Trained actors for every policy that Stage 4b re-evaluates |
-| `figures/`, `tables/` | The revised manuscript's Section 7 figures (PDF, PNG) and tables (LaTeX) |
+| `figures/`, `tables/` | The manuscript's Section 7 figures (PDF, PNG) and tables (LaTeX): Figs. 4–8, Tables IV–VIII |
+| `r2/`, `results/r2/`, `logs/r2/` | The round-2 evaluations (see *What v2.1.0 adds*) |
 
 Not included: Stage 4b's per-interval arrays (about 190 MB), which `stage4b_eval.py` regenerates from the included checkpoints.
+The round-2 per-interval arrays are included, because the geometry and assignment-change figures of Sections 7.9 and
+7.10 are computed from them.
 
 ### SB-SPS result files
 
@@ -72,8 +95,11 @@ reproduces them.
 ## Reproducing the paper's numbers and figures
 
 ```bash
-python3 stage4a_v2.py      # every interval  -> results/_ci_summary_v2.{csv,json}   (seconds)
-python3 make_figures.py    # every figure and table -> figures/, tables/              (seconds)
+python3 stage4a_v2.py           # every interval of Sections 7.2-7.8 -> results/_ci_summary_v2.{csv,json}  (seconds)
+python3 make_figures.py         # Figs. 4-7, Tables IV-VI -> figures/, tables/                           (seconds)
+python3 r2/r2_eval.py report > results/r2/REPORT.txt   # Sections 7.9 and 7.10, from results/r2/_*.json (seconds)
+python3 r2/make_r2_figures.py   # Fig. 8, Tables VII and VIII -> figures/, tables/                       (seconds)
+python3 r2/geometry.py          # platoon geometry and assignment changes, from results/r2/*.npz         (seconds)
 ```
 
 `REPRODUCE.md` maps each figure and table to its inputs, and explains how to re-evaluate a checkpoint or retrain any run.
@@ -101,6 +127,8 @@ before each batch.
 
 Hardware: AMD Ryzen 5 5600X, NVIDIA RTX 3060 (12 GB), Ubuntu 22.04 under WSL2; five runs in parallel. Wall time per
 5,000-episode run with five in parallel: about 13–14.5 h (Mode 0c, N = 10), 8.3 h (Mode 0a, N = 10), 7 h (Mode 0c, N = 4).
+The round-2 evaluations ran on the same machine and environment, on the CPU (`r2_eval.py` hides the GPU), five in
+parallel: about 3.5 h for the 120-job grid and about 9 min per follow-up job.
 
 ## Citation
 

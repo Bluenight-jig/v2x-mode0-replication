@@ -1,0 +1,13 @@
+<routes>
+  <!-- Round-2 revision, S-A only: the archived scenario with RANDOM arrivals.
+       Same vehicle type and the same mean rate as highway.rou.xml (1200 veh/h),
+       but each second a vehicle departs with probability 1/3 instead of at a fixed
+       3-second headway, so the gaps between the agents differ from episode to episode.
+       Used with a different SUMO seed per episode. Not used by any archived run. -->
+  <vType id="car" accel="2.6" decel="4.5" sigma="0.5"
+         length="5.0" maxSpeed="33.33" minGap="2.5"/>
+
+  <flow id="f0" type="car" from="e0" to="e0"
+        begin="0" end="3600" probability="0.333333"
+        departLane="best" departSpeed="max"/>
+</routes>

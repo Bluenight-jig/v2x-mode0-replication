@@ -63,3 +63,37 @@ simulation run. All entries share a uniform 26-field schema.
 | 12 | C_N10 | 10 | 5 | 2 | True | Mode 0a |
 | 13 | D_N4 | 4 | 5 | 2 | True | Mode 0c |
 | 14 | D_N10 | 10 | 5 | 2 | True | Mode 0c |
+
+## Round-2 evaluations (`results/r2/`, release v2.1.0)
+
+Every evaluation of Sections 7.9 and 7.10 writes two files, named by its label (`r2/EVAL_REGISTER.csv`).
+
+### `<label>.npz` — per-interval arrays (E = 100 episodes, T = 200 intervals, N vehicles)
+
+| Array | Shape | Contents |
+|---|---|---|
+| `pdr` | (E, T, N) | Each vehicle's delivery probability in each interval, as the PHY scores it (Section 6.4) |
+| `subch` | (E, T, N) | Each vehicle's subchannel in each interval |
+| `pos` | (E, T, N, 2) | Each vehicle's position (m) in each interval |
+| `lengths` | (E,) | Intervals actually run in each episode |
+| `classes` | (N,) | 0 = safety (M0), 1 = M1 |
+
+### `_<label>.json` — summary
+
+| Field | Contents |
+|---|---|
+| `label`, `kind`, `cmd`, `traffic`, `N`, `M`, `episodes` | Identity: `kind` is `rcu_assign`, `sbsps` or the policy's architecture; `cmd` is `sa` or `sb`; `traffic` is `default`, `seeded` or `poisson` |
+| `own_warmup`, `own_window` | Metrics from the scheme's own warm-up: interval 0 for trained policies and the pure RCU rule, 40 for anything with SB-SPS vehicles |
+| `common_window_40` | The same metrics from interval 40 onward; every comparison in Sections 7.9 and 7.10 uses this window |
+| `collisions_common_40` | `m0_within_class` (safety vehicles sharing with each other), `m0_with_m1`, `m0_any`: shares of safety vehicle-intervals, from interval 40 |
+| `variant` | S-B only: `stale` (intervals), `loss` (probability), `noncomp` (share), `outage` (interval or null), `rule` |
+| `outage_split` | Outage runs only: the metrics `before` the outage, over the `after_first_20` intervals and over `after_all` intervals |
+| `policy_stats` | S-B only: counters of the policy wrapper (advisories missed, outage intervals) |
+| `wall_minutes` | Wall time of the evaluation |
+
+The metrics (from the archived `stage4b_eval.compute_metrics`, unchanged): `m0_pdr_mean` (mean safety delivery),
+`wirc` (WIRC: per episode, the 5th percentile of the per-interval mean safety delivery, averaged over episodes),
+`m1_pdr_mean`, `worst_vehicle_delivery` (the worst safety vehicle's delivery per episode, averaged),
+`per_vehicle_p05`, `share_vehicles_meeting_095`, the information-age statistics `aoi_mean`, `aoi_p95`, `aoi_peak`,
+`aoi_worst_vehicle_mean`, `p_aoi_above_1` (from `aoi_draws` delivery draws per interval), and `reuse` (co-channel
+separation against random assignment of the same occupancy).

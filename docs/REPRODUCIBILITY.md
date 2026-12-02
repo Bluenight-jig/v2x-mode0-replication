@@ -2,7 +2,8 @@
 
 > **Releases 1.x only.** This document records the verification done for releases 1.x (the original submission),
 > including its tested-environment table. Those results are superseded. For release 2.x, see `README.md`
-> (environment table, run register) and `REPRODUCE.md`.
+> (environment table, run register) and `REPRODUCE.md`; for the round-2 evaluations of release
+> 2.1.0 (SUMO seeding of the traffic realizations, ports, run times), see `r2/RUNBOOK.md`.
 
 This document records the reproducibility verification performed before
 package release.

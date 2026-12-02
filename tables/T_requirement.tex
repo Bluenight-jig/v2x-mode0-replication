@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Safety delivery against the derived requirement (PDR $\geq 0.95$), judged on the 95\% interval: \textit{meets} (interval wholly above), \textit{short} (wholly below), \textit{straddles}. Each operating point is judged separately; WIRC is not compared across densities.}
+\caption{Safety delivery against the 0.95 reliability target (PDR $\geq 0.95$), judged on the 95\% interval. \textit{Meets}: interval wholly at or above 0.95; \textit{short}: wholly below; \textit{straddles}: 0.95 inside the interval. $^{*}$ clipped at 1. Each operating point is judged separately; WIRC is not compared across densities.}
 \label{tab:requirement}
 \footnotesize
 \begin{tabular}{llllll}
@@ -16,7 +16,7 @@ $N = 10$ & Mode 0c & 0.9405 [0.9281, 0.9528] & straddles & 0.7921 [0.7815, 0.802
  & Mode 0a (agent-specific) & 0.6158 [0.6096, 0.6220] & short & 0.2170 [0.2017, 0.2324] & short \\
  & partition, pool 4 & 0.8785 [0.8772, 0.8799] & short & 0.6533 [0.6452, 0.6614] & short \\
 $N = 10$, $M = 7$ & shared pool & 0.9732 [0.9502, 0.9963] & meets & 0.8043 [0.7876, 0.8210] & short \\
- & partition, pool 5 (RCU-sized) & 1.0000 [0.9999, 1.0000]$^{*}$ & meets & 1.0000 [1.0000, 1.0000] & meets \\
+ & partition, pool 5 & 1.0000 [0.9999, 1.0000]$^{*}$ & meets & 1.0000 [1.0000, 1.0000] & meets \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,0 +1,48 @@
+(base) jig@localhost:~$ cp "/mnt/c/Users/v2.1.0_repo.patch" ~/Downloads/
+(base) jig@localhost:~$ cd ~/v2x_clean
+(base) jig@localhost:~/v2x_clean$ conda activate v2x
+(v2x) jig@localhost:~/v2x_clean$ git log -1 --oneline
+9de94b8 (HEAD -> main, origin/main, origin/HEAD) Docs and comments after v2.0.1: SB-SPS file map, Section 6.4 wording, environment pins
+(v2x) jig@localhost:~/v2x_clean$ git status --short | grep -v '^?? checkpoints/'
+ M figures/captions.md
+ M make_figures.py
+ M tables/T_requirement.tex
+?? figures/captions_r2.md
+?? figures/fig7E_rcu.pdf
+?? figures/fig7E_rcu.png
+?? r2/
+?? results/r2/
+?? results/stage4b/A_mode0b_N10_seed1_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0b_N10_seed2_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0b_N10_seed3_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_M7_seed1_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_M7_seed2_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_M7_seed3_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_seed1_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_seed2_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_seed3_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_seed4_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_N10_seed5_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_seed1_5000ep_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_seed2_5000ep_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_seed3_5000ep_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_seed4_5000ep_gaefix_g05_ent01.npz
+?? results/stage4b/A_mode0c_seed5_5000ep_gaefix_g05_ent01.npz
+?? results/stage4b/D_N10_M7_pool5_seed1_gaefix_g05_ent01.npz
+?? results/stage4b/D_N10_M7_pool5_seed2_gaefix_g05_ent01.npz
+?? results/stage4b/D_N10_M7_pool5_seed3_gaefix_g05_ent01.npz
+?? results/stage4b/SBSPS_rsrp80w40_N10_seed1.npz
+?? results/stage4b/SBSPS_rsrp80w40_N10_seed2.npz
+?? results/stage4b/SBSPS_rsrp80w40_N10_seed3.npz
+?? results/stage4b/SBSPS_rsrp80w40_N10_seed4.npz
+?? results/stage4b/SBSPS_rsrp80w40_N10_seed5.npz
+?? results/stage4b/SBSPS_rsrp80w40_N4_seed1.npz
+?? results/stage4b/SBSPS_rsrp80w40_N4_seed2.npz
+?? results/stage4b/SBSPS_rsrp80w40_N4_seed3.npz
+?? results/stage4b/SBSPS_rsrp80w40_N4_seed4.npz
+?? results/stage4b/SBSPS_rsrp80w40_N4_seed5.npz
+?? scenarios/highway/highway_poisson.rou.xml
+?? tables/T_rcu.tex
+?? tables/T_unseen.tex
+?? train_d10_SMOKE_mode0b_N10.py
+(v2x) jig@localhost:~/v2x_clean$ 

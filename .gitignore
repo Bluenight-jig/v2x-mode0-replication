@@ -46,3 +46,9 @@ ns3_bridge/v2x_bridge
 # Backup files
 *.backup
 *.pre_normalize_backup
+
+# Not part of any release: round-2 smoke runs, and Stage 4b's per-interval arrays
+# (about 190 MB; stage4b_eval.py regenerates them from the committed checkpoints)
+results/r2smoke/
+logs/r2smoke/
+results/stage4b/*.npz

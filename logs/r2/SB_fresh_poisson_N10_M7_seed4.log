@@ -1,0 +1,17 @@
+[NS3Bridge] Connected tcp://localhost:10180
+[R2] SB_fresh_poisson_N10_M7_seed4: N=10 M=7 episodes=100 traffic=poisson port=10180
+  episode   1/100   5.2 s/episode   about 9 min left
+  episode  10/100   5.4 s/episode   about 8 min left
+  episode  20/100   5.7 s/episode   about 8 min left
+  episode  30/100   5.7 s/episode   about 7 min left
+  episode  40/100   5.8 s/episode   about 6 min left
+  episode  50/100   5.8 s/episode   about 5 min left
+  episode  60/100   5.8 s/episode   about 4 min left
+  episode  70/100   5.8 s/episode   about 3 min left
+  episode  80/100   5.8 s/episode   about 2 min left
+  episode  90/100   5.8 s/episode   about 1 min left
+  episode 100/100   5.8 s/episode   about 0 min left
+[NS3Bridge] Shutdown complete.
+
+  wall 9.6 min   [common window >= 40] safety 0.9989  WIRC 1.0000  M1 0.8809  worst vehicle 0.9957  peak AoI 1.51  safety within-class 0.071  with-M1 0.315
+  saved /home/jig/v2x_clean/results/r2/SB_fresh_poisson_N10_M7_seed4.npz and /home/jig/v2x_clean/results/r2/_SB_fresh_poisson_N10_M7_seed4.json

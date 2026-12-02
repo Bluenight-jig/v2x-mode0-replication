@@ -1,0 +1,66 @@
+{
+  "label": "SB_fresh_default_N10_M5_seed2",
+  "kind": "rcu_assign",
+  "cmd": "sb",
+  "traffic": "default",
+  "N": 10,
+  "M": 5,
+  "episodes": 100,
+  "own_warmup": 0,
+  "own_window": {
+    "warmup": 0,
+    "episodes": 100,
+    "m0_pdr_mean": 0.9912004804611206,
+    "wirc": 0.9472382134199142,
+    "m1_pdr_mean": 0.6610621112585068,
+    "worst_vehicle_delivery": 0.9723279303312302,
+    "per_vehicle_p05": 0.9673861235380172,
+    "share_vehicles_meeting_095": 0.996,
+    "aoi_mean": 1.008997,
+    "aoi_p95": 1.0,
+    "aoi_peak": 2.2725,
+    "aoi_worst_vehicle_mean": 1.02841,
+    "p_aoi_above_1": 0.008707000000000001,
+    "aoi_draws": 20,
+    "reuse": {
+      "co_channel_sep_m": 408.6592273330688,
+      "shuffled_sep_m": 380.97528468208844,
+      "ratio": 1.072665980613629
+    }
+  },
+  "common_window_40": {
+    "warmup": 40,
+    "episodes": 100,
+    "m0_pdr_mean": 0.9928078955411911,
+    "wirc": 0.9726032620668411,
+    "m1_pdr_mean": 0.6623379999399185,
+    "worst_vehicle_delivery": 0.9760079902410507,
+    "per_vehicle_p05": 0.9711297899484634,
+    "share_vehicles_meeting_095": 0.996,
+    "aoi_mean": 1.0074343749999999,
+    "aoi_p95": 1.0,
+    "aoi_peak": 2.1725,
+    "aoi_worst_vehicle_mean": 1.0251812500000002,
+    "p_aoi_above_1": 0.007206874999999999,
+    "aoi_draws": 20,
+    "reuse": {
+      "co_channel_sep_m": 411.7340737607744,
+      "shuffled_sep_m": 384.0302477803197,
+      "ratio": 1.0721396976946003
+    }
+  },
+  "collisions_common_40": {
+    "m0_within_class": 0.0,
+    "m0_with_m1": 0.4,
+    "m0_any": 0.4
+  },
+  "wall_minutes": 8.563172821203867,
+  "variant": {
+    "stale": 0,
+    "loss": 0.0,
+    "noncomp": 0.0,
+    "outage": null,
+    "rule": "predicted-delivery colouring, safety first, TOL=0.005"
+  },
+  "policy_stats": {}
+}

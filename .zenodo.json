@@ -1,14 +1,14 @@
 {
-  "title": "Mode 0 V2X — Reproducibility Package (v2.0.1)",
+  "title": "Mode 0 V2X — Reproducibility Package (v2.1.0)",
   "upload_type": "software",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "license": "MIT",
   "creators": [
     {
       "name": "Jiang, Dewei"
     }
   ],
-  "description": "Code, simulation environment, results and figures for the revised manuscript \"Mode 0: Architecture, Risk Taxonomy, and Standardization Pathway for RCU-Assisted V2X Safety Communication\" (manuscript under review). Release 2.0 regenerates every learning-based result after correcting two implementation defects found during the revision (see the README); releases 1.x are superseded. Release 2.0.1 corrects the run register's role labels, the README and one figure label; code and results are unchanged from 2.0.0.",
+  "description": "Code, simulation environment, results and figures for the manuscript \"Mode 0: Architecture, Risk Taxonomy, and Standardization Pathway for RCU-Assisted V2X Safety Communication\" (manuscript under review). Release 2.1.0 accompanies the second revision: it adds the round-2 evaluations, which train nothing -- run-time subchannel assignment by the roadside computing unit (RCU), with stale positions, lost advisories, non-compliant vehicles and an RCU outage, and the archived policies on 100 traffic realizations of each of two kinds not seen in training -- with their per-interval results, logs, evaluation register and run record. Every result of the first revision is unchanged from 2.0.1. Release 2.0 regenerated every learning-based result after correcting two implementation defects found during the first revision (see the README); releases 1.x are superseded.",
   "keywords": [
     "V2X",
     "vehicle-to-everything",

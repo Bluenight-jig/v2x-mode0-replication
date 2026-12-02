@@ -1,0 +1,17 @@
+[NS3Bridge] Connected tcp://localhost:9790
+[R2] SA_poisson_A_mode0c_N10_seed3_gaefix_g05_ent01: N=10 M=5 episodes=100 traffic=poisson port=9790
+  episode   1/100   6.0 s/episode   about 10 min left
+  episode  10/100   5.4 s/episode   about 8 min left
+  episode  20/100   5.4 s/episode   about 7 min left
+  episode  30/100   5.4 s/episode   about 6 min left
+  episode  40/100   5.4 s/episode   about 5 min left
+  episode  50/100   5.4 s/episode   about 5 min left
+  episode  60/100   5.4 s/episode   about 4 min left
+  episode  70/100   5.4 s/episode   about 3 min left
+  episode  80/100   5.4 s/episode   about 2 min left
+  episode  90/100   5.4 s/episode   about 1 min left
+  episode 100/100   5.4 s/episode   about 0 min left
+[NS3Bridge] Shutdown complete.
+
+  wall 8.9 min   [common window >= 40] safety 0.8768  WIRC 0.7155  M1 0.9094  worst vehicle 0.5790  peak AoI 22.02  safety within-class 0.000  with-M1 1.000
+  saved /home/jig/v2x_clean/results/r2/SA_poisson_A_mode0c_N10_seed3_gaefix_g05_ent01.npz and /home/jig/v2x_clean/results/r2/_SA_poisson_A_mode0c_N10_seed3_gaefix_g05_ent01.json

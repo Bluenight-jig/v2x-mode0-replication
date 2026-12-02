@@ -3,7 +3,7 @@
  *
  * Channel model: 3GPP TR 37.885 V2V highway
  *   Path loss  : TR 37.885 Table 6.2.1-1, highway LOS (fc=5.9 GHz default)
- *   Shadowing  : Log-normal, sigma=3 dB
+ *   Shadowing  : Log-normal, sigma=3 dB, on the intended link only (interferers: path loss and fast fading)
  *   Fast fading: Rayleigh, power ~ Exp(1)
  *   PDR mapping: Logistic approximation to a BLER curve per MCS (assumed parameters, not fitted to link-level simulation)
  *   V2V pairing: NEAREST-NEIGHBOUR (not circular) — critical for correct SINR
@@ -12,7 +12,7 @@
  *   Request : { "vehicles":[[x,y],...], "subchannels":[...], "powers_dBm":[...] }
  *   Reply   : { "sinr_lin":[...], "sinr_dB":[...], "pdr":[...] }
  *
- * Compile (from ~/v2x_thesis/ns3_bridge/):
+ * Compile (from ns3_bridge/ in the repository):
  *   g++ -std=c++17 -O2 -o v2x_bridge v2x_bridge.cc -I/usr/include -lzmq
  */
 
